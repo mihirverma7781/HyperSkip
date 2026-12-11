@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "JioHotstar & Prime Video Ad Skipper",
-  "version": "1.3.0",
-  "description": "Automatically fast-forwards (16x), auto-mutes, and skips in-video ads on JioHotstar, JioCinema, and Amazon Prime Video.",
+  "name": "HyperSkip — Streaming Ad Skipper",
+  "version": "1.5.9",
+  "description": "Automatically fast-forwards, mutes, and clicks available in-video ad skip controls on JioHotstar, Prime Video, and YouTube.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -17,12 +17,13 @@
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     },
-    "default_title": "JioHotstar & Prime Video Ad Skipper"
+    "default_title": "HyperSkip — Streaming Ad Skipper"
   },
   "permissions": [
     "storage",
     "declarativeNetRequest",
-    "tabs"
+    "tabs",
+    "alarms"
   ],
   "host_permissions": [
     "*://*.hotstar.com/*",
@@ -38,7 +39,8 @@
     "*://*.amazon.es/*",
     "*://*.amazon.it/*",
     "*://*.amazon.ca/*",
-    "*://*.amazon.com.au/*"
+    "*://*.amazon.com.au/*",
+    "*://*.youtube.com/*"
   ],
   "background": {
     "service_worker": "background/service_worker.js"
@@ -59,7 +61,8 @@
         "*://*.amazon.es/*",
         "*://*.amazon.it/*",
         "*://*.amazon.ca/*",
-        "*://*.amazon.com.au/*"
+        "*://*.amazon.com.au/*",
+        "*://*.youtube.com/*"
       ],
       "js": ["content/detector.js"],
       "css": ["content/styles.css"],

@@ -1,4 +1,4 @@
-# JioHotstar & Amazon Prime Video Ad Skipper ⚡
+# HyperSkip — Streaming Ad Skipper ⚡
 
 [![Live Website](https://img.shields.io/badge/Live_Website-mihirverma7781.github.io-3b82f6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mihirverma7781.github.io/jio-hotstar-ad-blocker/)
 [![GitHub stars](https://img.shields.io/github/stars/mihirverma7781/jio-hotstar-ad-blocker?style=for-the-badge&color=f59e0b)](https://github.com/mihirverma7781/jio-hotstar-ad-blocker/stargazers)
@@ -6,7 +6,7 @@
 
 > 🌐 **Official Website & Interactive Simulator**: [https://mihirverma7781.github.io/jio-hotstar-ad-blocker/](https://mihirverma7781.github.io/jio-hotstar-ad-blocker/)
 
-A high-performance Chrome Extension (Manifest V3) designed to automatically fast-forward (16x), mute, and skip in-video advertisements on **JioHotstar** (`hotstar.com`), **JioCinema** (`jiocinema.com`), **JioStar** (`jiostar.com`), and **Amazon Prime Video** (`primevideo.com` / `amazon.com` / `amazon.in` / regional domains).
+A high-performance Chrome Extension (Manifest V3) designed to automatically fast-forward (16x), mute, and skip in-video advertisements on **JioHotstar** (`hotstar.com`), **JioCinema** (`jiocinema.com`), **JioStar** (`jiostar.com`), **Amazon Prime Video** (`primevideo.com` / `amazon.com` / `amazon.in` / regional domains), and **YouTube** (`youtube.com`).
 
 Provides an uninterrupted, seamless viewing experience across streaming giants without breaking video playback streams or tampering with DRM.
 
@@ -48,6 +48,7 @@ Visit the [Live Project Website](https://mihirverma7781.github.io/jio-hotstar-ad
 2. **Multi-Platform Ad Detection**:
    * **JioHotstar**: `"Go Ads free"` button, `"Ad · 00:xx"` / `Ad • mm:ss` countdown timer, `Ad 1 of 2`.
    * **Amazon Prime Video**: `"Ad 1:08 Learn more"` overlay, countdown timers (`Ad 0:56`), ad timer indicators (`.atvwebplayersdk-ad-timer`, `[class*="adMarker"]`, `[class*="adOverlay"]`), and Prime Video skip triggers (`.atvwebplayersdk-skipelement-button`, `.fu4a6eb`).
+   * **YouTube**: Watches the native player ad state (`.ad-showing` / `.ad-interrupting`), clicks the visible YouTube ad-skip control (`.ytp-ad-skip-button` or its modern variant) as soon as it becomes available, and mutes/accelerates ads that have no native skip control. It never seeks through stitched media segments.
 3. **Multi-Video Acceleration**: Automatically targets and speeds up all active `<video>` elements to 16x speed and mutes loud commercial audio.
 4. **Cosmetic & Network Filtering (`rules/ad_rules.json` & `content/styles.css`)**: Suppresses external telemetry (Scorecard, Conviva, Pubmatic, etc.) and hides cosmetic ad banners.
 

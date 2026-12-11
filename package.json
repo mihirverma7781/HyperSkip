@@ -1,6 +1,6 @@
 {
   "name": "jio-hotstar-ad-blocker",
-  "version": "1.4.0",
+  "version": "1.5.9",
   "description": "JioHotstar & Prime Video Ad Skipper with experimental TV Mode UHD/HDR Playback Emulator",
   "main": "dist/tv_mode.js",
   "scripts": {

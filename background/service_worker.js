@@ -24,6 +24,7 @@ const DEFAULT_SETTINGS = {
   adsSkipped: 0,
   secondsSaved: 0
 };
+const NETWORK_RULESET_ID = 'ruleset_1';
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -46,6 +47,17 @@ async function restoreBadge() {
   }
 }
 
+async function setNetworkFiltering(enabled) {
+  try {
+    await chrome.declarativeNetRequest.updateEnabledRulesets({
+      enableRulesetIds: enabled ? [NETWORK_RULESET_ID] : [],
+      disableRulesetIds: enabled ? [] : [NETWORK_RULESET_ID]
+    });
+  } catch (e) {
+    console.warn('[Stream Skipper] Could not update network filtering:', e);
+  }
+}
+
 // ─── Lifecycle ──────────────────────────────────────────────────────────────
 
 chrome.runtime.onInstalled.addListener(async (details) => {
@@ -62,6 +74,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
 
   await chrome.storage.local.set(newSettings);
   updateBadge(newSettings.enabled);
+  await setNetworkFiltering(newSettings.enabled);
 
   // Create a keepalive alarm that fires every 20 seconds.
   // This prevents the service worker from being terminated between user clicks.
@@ -70,6 +83,8 @@ chrome.runtime.onInstalled.addListener(async (details) => {
 
 chrome.runtime.onStartup.addListener(async () => {
   await restoreBadge();
+  const { enabled } = await chrome.storage.local.get(['enabled']);
+  await setNetworkFiltering(enabled ?? true);
   // Re-register keepalive alarm on browser startup (alarms survive SW restarts)
   chrome.alarms.create('keepalive', { periodInMinutes: 0.4 });
 });
@@ -92,36 +107,18 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && changes.enabled) {
     updateBadge(changes.enabled.newValue);
+    setNetworkFiltering(changes.enabled.newValue);
   }
-});
-
-// ─── Commands (keyboard shortcuts) ──────────────────────────────────────────
-
-chrome.commands.onCommand.addListener((command) => {
-  chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-    const tabId = tabs[0]?.id;
-    if (!tabId) return;
-
-    if (command === 'toggle_tv_hud') {
-      chrome.tabs.sendMessage(tabId, { action: 'TOGGLE_TV_HUD' }).catch(() => {});
-    } else if (command === 'toggle_prime_debug') {
-      chrome.tabs.sendMessage(tabId, { action: 'toggle_prime_debug' }).catch(() => {});
-    }
-  });
 });
 
 // ─── Messages ───────────────────────────────────────────────────────────────
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.action === 'AD_SKIPPED') {
-    const duration = message.duration || 15;
-
-    chrome.storage.local.get(['adsSkipped', 'secondsSaved'], (res) => {
+    chrome.storage.local.get(['adsSkipped'], (res) => {
       const currentSkipped = (res.adsSkipped || 0) + 1;
-      const currentSaved = (res.secondsSaved || 0) + Math.round(duration);
-      chrome.storage.local.set({
-        adsSkipped: currentSkipped,
-        secondsSaved: currentSaved
+      chrome.storage.local.set({ adsSkipped: currentSkipped }, () => {
+        sendResponse({ success: true });
       });
     });
 
@@ -133,8 +130,19 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     // (setTimeout is unreliable when SW may be terminated)
     chrome.alarms.create('badge_restore', { delayInMinutes: 0.02 }); // ~1.2s
 
-    sendResponse({ success: true });
-    return false; // Synchronous response — do NOT keep the channel open
+    return true; // Keep the MV3 worker alive until the storage write finishes
+  }
+
+  if (message.action === 'TIME_SAVED') {
+    const duration = Number.isFinite(message.duration)
+      ? Math.max(0, Math.round(message.duration))
+      : 0;
+    chrome.storage.local.get(['secondsSaved'], (res) => {
+      chrome.storage.local.set({ secondsSaved: (res.secondsSaved || 0) + duration }, () => {
+        sendResponse({ success: true });
+      });
+    });
+    return true;
   }
 
   if (message.action === 'RESET_STATS') {

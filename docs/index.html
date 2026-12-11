@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HyperSkip — Streaming Ad Fast-Forward & Skipper</title>
-  <meta name="description" content="High-velocity Chrome extension that fast-forwards in-video commercials at 16x speed, auto-mutes ad audio, and clicks skip buttons on JioHotstar and Amazon Prime Video.">
+  <meta name="description" content="HyperSkip is a Chrome extension for YouTube, JioHotstar, and Prime Video that clicks available ad-skip controls, fast-forwards unskippable ads, mutes ad audio, and tracks time saved.">
   <link rel="icon" type="image/png" href="icons/icon32.png">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,7 +58,7 @@
         <a href="#faq">FAQ</a>
       </div>
       <div class="nav-actions">
-        <a href="https://github.com/mihirverma7781/jio-hotstar-ad-blocker" target="_blank" class="btn btn-github">
+        <a href="https://github.com/mihirverma7781/HyperSkip" target="_blank" class="btn btn-github">
           <svg class="github-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
             <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
           </svg>
@@ -74,16 +74,16 @@
     <div class="container hero-container">
       <div class="hero-badge">
         <span class="badge-dot"></span>
-        <span>v1.4.0 • JioHotstar & Prime Video • 16x Fast-Forward</span>
+        <span>v1.5.9 • YouTube, JioHotstar & Prime Video • 16x Fast-Forward</span>
       </div>
 
       <h1 class="hero-title">
-        Stream Hotstar & Prime Video.<br>
-        <span class="highlight-text">Zero Ads. Zero Delays.</span>
+        Stream YouTube, Hotstar & Prime.<br>
+        <span class="highlight-text">Skip faster. Watch sooner.</span>
       </h1>
 
       <p class="hero-subtitle">
-        The ultra-lightweight Chrome extension that accelerates in-video ads to <strong>16x speed</strong>, automatically silences commercial audio, auto-clicks skip buttons, and removes promo banners.
+        The lightweight Chrome extension that clicks native ad-skip buttons, accelerates unskippable ads to <strong>16x speed</strong>, restores your audio automatically, and tracks every ad break it handles.
       </p>
 
       <div class="hero-cta-group">
@@ -103,7 +103,7 @@
       <!-- Hero Visual Showcase -->
       <div class="hero-showcase">
         <div class="hero-image-wrapper">
-          <img src="assets/hero.jpg" alt="JioHotstar Ad Skipper Cinema Experience" class="hero-img">
+          <img src="assets/hero.jpg" alt="HyperSkip streaming playback experience" class="hero-img">
           <div class="hero-hud-preview">
             <span class="hud-lightning">⚡</span>
             <span class="hud-text">Skipping Ad</span>
@@ -119,7 +119,7 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">See How It Bypasses Ads in Real-Time</h2>
-        <p class="section-subtitle">Click the trigger button below to simulate how the extension handles unskippable Hotstar ads.</p>
+        <p class="section-subtitle">Click the trigger button below to simulate how HyperSkip handles a native skip control and an unskippable ad break.</p>
       </div>
 
       <div class="demo-player-box">
@@ -148,7 +148,7 @@
 
         <div class="demo-controls">
           <button class="btn btn-demo-trigger" id="btnSimulateAd">
-            <span>⚡ Simulate Hotstar Ad Break</span>
+            <span>⚡ Simulate Ad Break</span>
           </button>
           <div class="demo-stats">
             <div class="demo-stat">
@@ -221,7 +221,7 @@
             </span>
             <h3>Billboard & Banner Purge</h3>
           </div>
-          <p>Wipes out invasive homepage billboard banners, masthead ads, and companion promo cards so your Hotstar interface stays clean and clutter-free.</p>
+          <p>Hides identified in-app banners and companion promos while the master switch is on—and restores those page elements when you turn it off.</p>
         </div>
 
         <!-- Card 4: Auto Clicker -->
@@ -233,9 +233,9 @@
                 <line x1="19" y1="5" x2="19" y2="19"></line>
               </svg>
             </span>
-            <h3>Auto-Click Skip Ad Buttons</h3>
+          <h3>Native Skip, Instantly</h3>
           </div>
-          <p>Monitors the player and automatically clicks "Skip Ad", "Skip Intro", and "Skip Recap" the instant they become clickable.</p>
+          <p>Watches player UI for YouTube and streaming-service skip controls, then activates “Skip Ad”, “Skip Intro”, and “Skip Recap” the moment they become available.</p>
         </div>
 
         <!-- Card 5: Widevine Safe -->
@@ -283,7 +283,7 @@
           <li><strong>Speed Multiplier:</strong> Switch between 16x (Fastest), 8x, or 4x playback.</li>
           <li><strong>Audio Automation:</strong> Toggle auto-muting during commercial breaks.</li>
           <li><strong>Visual Screen Veil:</strong> Apply a subtle blur and dim filter during ads.</li>
-          <li><strong>Live Counters:</strong> Monitor real-time counts of total ads skipped and time saved.</li>
+          <li><strong>Live Counters:</strong> See ads handled immediately and saved time after accelerated playback completes.</li>
         </ul>
       </div>
       <div class="showcase-image-wrapper">
@@ -306,7 +306,7 @@
           <h3>Download Codebase</h3>
           <p>Clone the repository or download the ZIP from GitHub and extract it to your computer.</p>
           <div class="code-box">
-            <code>git clone https://github.com/mihirverma7781/jio-hotstar-ad-blocker.git</code>
+            <code>git clone https://github.com/mihirverma7781/HyperSkip.git</code>
           </div>
         </div>
 
@@ -325,12 +325,12 @@
 
       <div class="install-cta-box">
         <h3>Ready for Uninterrupted Binge-Watching?</h3>
-        <p>Get the repository and experience true ad-free streaming on Hotstar.</p>
+        <p>Get the repository and make ad breaks shorter across YouTube, Hotstar, and Prime Video.</p>
         <div class="cta-buttons">
-          <a href="https://github.com/mihirverma7781/jio-hotstar-ad-blocker/archive/refs/heads/main.zip" class="btn btn-primary btn-large">
+          <a href="https://github.com/mihirverma7781/HyperSkip/archive/refs/heads/main.zip" class="btn btn-primary btn-large">
             <span>Download ZIP (.zip)</span>
           </a>
-          <a href="https://github.com/mihirverma7781/jio-hotstar-ad-blocker" target="_blank" class="btn btn-secondary btn-large">
+          <a href="https://github.com/mihirverma7781/HyperSkip" target="_blank" class="btn btn-secondary btn-large">
             <span>View Source on GitHub ↗</span>
           </a>
         </div>
@@ -355,6 +355,14 @@
           <span class="platform-name">JioStar</span>
           <span class="platform-domain">jiostar.com</span>
         </div>
+        <div class="platform-item">
+          <span class="platform-name">YouTube</span>
+          <span class="platform-domain">youtube.com</span>
+        </div>
+        <div class="platform-item">
+          <span class="platform-name">Amazon Prime Video</span>
+          <span class="platform-domain">primevideo.com</span>
+        </div>
       </div>
     </div>
   </section>
@@ -370,7 +378,14 @@
         <details class="faq-item" open>
           <summary class="faq-question">How does 16x speed skipping work?</summary>
           <div class="faq-answer">
-            <p>Hotstar uses server-guided and in-video ad streaming. When our detector recognizes the ad markers (such as the "Go Ads free" prompt or the countdown timer), it immediately applies HTML5's maximum native playback rate (16x) and silences audio. A standard 30-second commercial concludes in less than 2 seconds, and normal 1.0x playback resumes automatically.</p>
+            <p>When HyperSkip recognizes an ad marker, it mutes the ad and applies the selected HTML5 playback rate—up to 16x—then restores normal audio and speed when content resumes. A 30-second commercial can finish in roughly 2 seconds at 16x.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">How does YouTube support work?</summary>
+          <div class="faq-answer">
+            <p>HyperSkip watches YouTube’s player UI for native skip controls and activates them when available. For ad breaks without a skip control, it mutes and accelerates playback without seeking through YouTube’s stitched media timeline.</p>
           </div>
         </details>
 
@@ -420,14 +435,14 @@
             </div>
             <span class="brand-logo">HyperSkip</span>
           </div>
-          <p class="footer-desc">The open-source ad fast-forward engine for uninterrupted streaming on Disney+ Hotstar and Amazon Prime Video.</p>
+          <p class="footer-desc">The open-source ad fast-forward engine for smoother streaming on YouTube, Disney+ Hotstar, and Amazon Prime Video.</p>
         </div>
         <div>
           <div class="footer-col-title">Open Source</div>
           <div class="footer-col-links">
-            <a href="https://github.com/mihirverma7781/jio-hotstar-ad-blocker" target="_blank">GitHub Repository ↗</a>
-            <a href="https://github.com/mihirverma7781/jio-hotstar-ad-blocker/releases" target="_blank">Releases &amp; Notes</a>
-            <a href="https://github.com/mihirverma7781/jio-hotstar-ad-blocker/issues" target="_blank">Bug Tracker</a>
+            <a href="https://github.com/mihirverma7781/HyperSkip" target="_blank">GitHub Repository ↗</a>
+            <a href="https://github.com/mihirverma7781/HyperSkip/releases" target="_blank">Releases &amp; Notes</a>
+            <a href="https://github.com/mihirverma7781/HyperSkip/issues" target="_blank">Bug Tracker</a>
           </div>
         </div>
         <div>
@@ -436,6 +451,7 @@
             <a href="https://www.hotstar.com" target="_blank">Disney+ Hotstar</a>
             <a href="https://www.primevideo.com" target="_blank">Prime Video</a>
             <a href="https://www.jiocinema.com" target="_blank">JioCinema</a>
+            <a href="https://www.youtube.com" target="_blank">YouTube</a>
           </div>
         </div>
       </div>
