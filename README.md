@@ -1,10 +1,10 @@
 # HyperSkip — Streaming Ad Skipper ⚡
 
-[![Live Website](https://img.shields.io/badge/Live_Website-mihirverma7781.github.io-3b82f6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mihirverma7781.github.io/jio-hotstar-ad-blocker/)
+[![Live Website](https://img.shields.io/badge/Live_Website-mihirverma7781.github.io-3b82f6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mihirverma7781.github.io/HyperSkip/)
 [![GitHub stars](https://img.shields.io/github/stars/mihirverma7781/jio-hotstar-ad-blocker?style=for-the-badge&color=f59e0b)](https://github.com/mihirverma7781/jio-hotstar-ad-blocker/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge)](LICENSE)
 
-> 🌐 **Official Website & Interactive Simulator**: [https://mihirverma7781.github.io/jio-hotstar-ad-blocker/](https://mihirverma7781.github.io/jio-hotstar-ad-blocker/)
+> 🌐 **Official Website & Interactive Simulator**: [https://mihirverma7781.github.io/HyperSkip/](https://mihirverma7781.github.io/HyperSkip/)
 
 A high-performance Chrome Extension (Manifest V3) designed to automatically fast-forward (16x), mute, and skip in-video advertisements on **JioHotstar** (`hotstar.com`), **JioCinema** (`jiocinema.com`), **JioStar** (`jiostar.com`), **Amazon Prime Video** (`primevideo.com` / `amazon.com` / `amazon.in` / regional domains), and **YouTube** (`youtube.com`).
 
@@ -13,7 +13,7 @@ Provides an uninterrupted, seamless viewing experience across streaming giants w
 ---
 
 <p align="center">
-  <a href="https://mihirverma7781.github.io/jio-hotstar-ad-blocker/">
+  <a href="https://mihirverma7781.github.io/HyperSkip/">
     <img src="assets/hero.jpg" alt="JioHotstar & Prime Video Ad Skipper Cinema Experience" width="100%" style="border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.5);" />
   </a>
 </p>
@@ -22,7 +22,7 @@ Provides an uninterrupted, seamless viewing experience across streaming giants w
 
 ## 🌐 Landing Website & Live Demo
 
-Visit the [Live Project Website](https://mihirverma7781.github.io/jio-hotstar-ad-blocker/) to explore:
+Visit the [Live Project Website](https://mihirverma7781.github.io/HyperSkip/) to explore:
 * **Interactive Ad Bypass Simulator**: Test how the extension detects ad cues, silences audio, and accelerates through commercials at 16x speed on both Hotstar and Prime Video.
 * **Feature Breakdown**: Detailed look at multi-platform in-video speedup and cosmetic banner purge.
 * **Visual Previews**: Screenshots of the extension popup dashboard and cinema mode HUD.
